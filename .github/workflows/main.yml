@@ -11,13 +11,13 @@ jobs:
           java-version: '17'
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
-      - name: Create dummy google-services.json
+      - name: Create google-services.json with API key
         run: |
-          cat << 'EOF' > app/google-services.json
+          cat << EOF > app/google-services.json
           {
             "project_info": {
               "project_number": "123456789000",
-              "project_id": "afrikaai-app",
+              "project_id": "gen-lang-client-0050359571",
               "storage_bucket": "://appspot.com"
             },
             "client": [
@@ -30,7 +30,7 @@ jobs:
                 },
                 "api_key": [
                   {
-                    "current_key": "AIzaSyDummyKeyForBuild1234567890"
+                    "current_key": "${{ secrets.GEMINI_API_KEY }}"
                   }
                 ]
               }
@@ -48,4 +48,5 @@ jobs:
         with:
           name: afrikaai-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+          
           
